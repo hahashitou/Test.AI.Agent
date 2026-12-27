@@ -25,7 +25,7 @@
 
 ## 2. 设计背景
 
-原始项目 LPE.Starfleet.AI.Agents 包含大量企业基础设施和专项能力，例如身份认证、Cosmos DB、后台任务、语音、评测、遥测及部署配置。AI.Agent.Course 保留其核心 Agent 主链路：
+AI.Agent.Course 是一个独立的教学型多 Agent 服务，聚焦以下核心 Agent 主链路：
 
 1. HTTP 接收请求。
 2. Registry 解析 Agent。
@@ -51,12 +51,12 @@
 
 基础版本不实现：
 
-- 企业单点登录或服务间认证。
-- Cosmos DB、Redis 或其他持久化数据库。
-- Celery、消息队列和后台作业。
+- 生产级身份认证和授权集成。
+- 持久化或分布式存储。
+- 消息队列和后台作业。
 - 视频下载、解码和转码。
 - 自动语音识别和语音合成。
-- 模型评测平台和复杂遥测。
+- 生产级模型评测和可观测性平台。
 - 多进程间共享的内存会话。
 
 这些能力应在保持现有 Protocol 不变的前提下增量接入。
@@ -469,7 +469,7 @@ self._lock = asyncio.Lock()
 
 ### 10.3 生产替换
 
-生产环境可实现 `SqlConversationStore`、`CosmosConversationStore` 或 `RedisConversationStore`。替换时必须保持：
+生产环境可实现 `DatabaseConversationStore` 或 `DistributedConversationStore`。替换时必须保持：
 
 - 同样的所有权校验。
 - 同样的消息顺序。

@@ -1,7 +1,7 @@
 # AI.Agent.Course
 
-这是一个从 `LPE.Starfleet.AI.Agents` 提炼出来的教学型多 Agent 项目。它保留了主链路，
-删除了企业认证、Cosmos DB、Celery、语音、评测和部署等外围依赖，因此可以独立构建和运行。
+这是一个教学型多 Agent 项目。它聚焦 Agent 核心主链路，省略生产级外围集成，
+因此可以独立构建和运行。
 
 完整的架构、接口、实现步骤、测试矩阵和复建规范见
 [完整解决方案](docs/SOLUTION.md)。
